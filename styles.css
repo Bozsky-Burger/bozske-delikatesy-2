@@ -1,0 +1,256 @@
+/* ==========================================================================
+   Božské oříšky – slané ořechové dipy | finální web v1.0 (07/2026)
+   Paleta a typografie dle 07_SPECIFIKACE_MATERIALU/01_VIZUALNI_IDENTITA.md
+   ========================================================================== */
+
+:root{
+  --dark:      #2B1D12;
+  --dark-2:    #221609;
+  --cream:     #F4EBDC;
+  --cream-70:  rgba(244,235,220,.72);
+  --gold:      #C89B5A;
+  --gold-dark: #A87B3E;
+  --grey:      #8A8072;
+  --bbq:       #B3452E;
+  --mandle:    #6E7F5A;
+  --kesu:      #D99A2B;
+  --radius:    10px;
+  --shadow:    0 10px 30px rgba(0,0,0,.35);
+  --font-head: "Lora", Georgia, serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; scroll-padding-top:84px; }
+body{
+  font-family:var(--font-body);
+  font-size:17px; line-height:1.65;
+  color:var(--cream); background:var(--dark);
+  -webkit-font-smoothing:antialiased;
+}
+img{ max-width:100%; height:auto; display:block; }
+a{ color:var(--gold); }
+h1,h2,h3{ font-family:var(--font-head); font-weight:600; line-height:1.2; }
+
+.container{ width:min(1140px, 92%); margin-inline:auto; }
+
+.section-title{ font-size:clamp(1.6rem, 3.2vw, 2.2rem); margin-bottom:.5rem; text-align:center; }
+.section-lead{ text-align:center; color:var(--cream-70); margin-bottom:2.2rem; }
+
+/* --- Tlačítka ----------------------------------------------------------- */
+.btn{
+  display:inline-block; padding:.85rem 1.7rem; border-radius:8px;
+  font-weight:600; font-size:.95rem; text-decoration:none; letter-spacing:.02em;
+  transition:transform .15s ease, background .15s ease, color .15s ease;
+  border:2px solid transparent; cursor:pointer;
+}
+.btn:hover{ transform:translateY(-2px); }
+.btn--gold{ background:var(--gold); color:var(--dark); }
+.btn--gold:hover{ background:#D8AC6C; }
+.btn--outline{ border-color:var(--cream); color:var(--cream); }
+.btn--outline:hover{ background:rgba(244,235,220,.12); }
+.btn--nav{ padding:.5rem 1.1rem; border-color:var(--gold); color:var(--gold); }
+
+/* --- Hlavička ------------------------------------------------------------ */
+.site-header{
+  position:sticky; top:0; z-index:50;
+  background:rgba(34,22,9,.92); backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(200,155,90,.25);
+}
+.nav{ display:flex; align-items:center; justify-content:space-between; padding:.55rem 0; }
+.nav__logo img{ width:132px; height:auto; }
+.nav__menu{ display:flex; gap:1.6rem; list-style:none; align-items:center; }
+.nav__menu a:not(.btn){
+  color:var(--cream); text-decoration:none; font-size:.95rem; font-weight:500;
+  padding:.3rem 0; border-bottom:2px solid transparent; transition:border-color .15s;
+}
+.nav__menu a:not(.btn):hover{ border-color:var(--gold); }
+.nav__toggle{ display:none; background:none; border:0; width:44px; height:40px; cursor:pointer; }
+.nav__toggle span{ display:block; width:26px; height:2px; background:var(--cream); margin:6px auto; transition:.25s; }
+
+/* --- Hero ----------------------------------------------------------------- */
+.hero{ position:relative; min-height:88vh; display:flex; align-items:center; isolation:isolate; }
+.hero__bg, .hero__bg img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; }
+.hero__overlay{
+  position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(100deg, rgba(24,15,6,.88) 0%, rgba(24,15,6,.55) 45%, rgba(24,15,6,.15) 75%);
+}
+.hero__content{ padding:7rem 0 5rem; max-width:640px; }
+.hero__eyebrow{
+  text-transform:uppercase; letter-spacing:.28em; font-size:.8rem;
+  color:var(--gold); margin-bottom:1rem; font-weight:600;
+}
+.hero h1{ font-size:clamp(1.9rem, 4.6vw, 3.1rem); margin-bottom:1.1rem; }
+.hero__sub{ font-size:1.08rem; color:var(--cream-70); max-width:33rem; margin-bottom:1.8rem; }
+.hero__cta{ display:flex; gap:.9rem; flex-wrap:wrap; margin-bottom:1.6rem; }
+.hero__trust{ font-size:.85rem; color:var(--grey); letter-spacing:.03em; }
+
+/* --- Není to sladký krém -------------------------------------------------- */
+.notcream{ background:var(--cream); color:var(--dark); }
+.notcream__inner{ padding:3.6rem 0; text-align:center; max-width:760px; }
+.notcream h2{ font-size:clamp(1.5rem, 3vw, 2rem); margin-bottom:.9rem; }
+.notcream p{ font-size:1.05rem; }
+.notcream__icons{ display:flex; justify-content:center; gap:2.6rem; list-style:none; margin-top:1.8rem; }
+.notcream__icons li{ display:flex; flex-direction:column; align-items:center; gap:.4rem; color:var(--gold-dark); font-weight:600; font-size:.9rem; }
+.notcream__icons svg{ width:34px; height:34px; }
+
+/* --- Produkty -------------------------------------------------------------- */
+.products{ padding:4.5rem 0 3.5rem; }
+.products__grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:1.6rem; }
+.card{
+  background:var(--dark-2); border:1px solid rgba(200,155,90,.2);
+  border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow);
+  transition:transform .2s ease, border-color .2s ease;
+}
+.card:hover{ transform:translateY(-6px); border-color:rgba(200,155,90,.55); }
+.card__imgwrap{ background:#fff; }
+.card__imgwrap img{ aspect-ratio:1/1; object-fit:contain; }
+.card__body{ padding:1.3rem 1.4rem 1.5rem; }
+.card h3{ font-size:1.25rem; margin-bottom:.6rem; }
+.card h3 span{ display:block; font-size:.85rem; font-family:var(--font-body); font-weight:500; color:var(--grey); margin-top:.15rem; }
+.card__band{
+  display:inline-block; font-size:.72rem; font-weight:600; letter-spacing:.14em;
+  color:var(--cream); padding:.32rem .7rem; border-radius:4px; margin-bottom:.8rem;
+}
+.card__band--bbq{ background:var(--bbq); }
+.card__band--mandle{ background:var(--mandle); }
+.card__band--kesu{ background:var(--kesu); color:var(--dark); }
+.card p{ font-size:.94rem; color:var(--cream-70); }
+.card__meta{ margin-top:.9rem; font-size:.82rem; color:var(--grey); letter-spacing:.04em; }
+.products__note{ text-align:center; margin-top:2.2rem; font-size:.9rem; color:var(--grey); }
+
+/* --- Párování --------------------------------------------------------------- */
+.pairing{ padding:2.5rem 0 4.5rem; }
+.pairing__grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.6rem; }
+.pairing__item{ position:relative; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
+.pairing__item img{ width:100%; aspect-ratio:4/5; object-fit:contain; background:#1B120B; transition:transform .35s ease; }
+.pairing__item:hover img{ transform:scale(1.01); }
+.pairing__item figcaption{
+  position:absolute; inset-inline:0; bottom:0; padding:2.4rem 1.2rem .9rem;
+  background:linear-gradient(180deg, transparent, rgba(24,15,6,.92) 55%);
+}
+.pairing__item strong{ font-family:var(--font-head); font-size:1.15rem; display:block; }
+.pairing__item span{ font-size:.86rem; color:var(--cream-70); display:block; margin-top:.15rem; }
+.pairing__item em{ font-size:.68rem; color:var(--grey); font-style:normal; letter-spacing:.05em; }
+
+/* --- Trojbalení -------------------------------------------------------------- */
+.gift{ background:linear-gradient(180deg, var(--dark-2), var(--dark)); border-block:1px solid rgba(200,155,90,.25); }
+.gift__inner{ display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center; padding:4rem 0; }
+.gift__img{ background:#fff; border-radius:var(--radius); padding:1.2rem; box-shadow:var(--shadow); }
+.gift__img img{ aspect-ratio:1/1; object-fit:contain; }
+.gift h2{ font-size:clamp(1.6rem, 3vw, 2.2rem); margin-bottom:.9rem; }
+.gift p{ color:var(--cream-70); }
+.gift__list{ list-style:none; margin:1.3rem 0 1.8rem; }
+.gift__list li{ padding-left:1.6rem; position:relative; margin:.55rem 0; }
+.gift__list li::before{ content:""; position:absolute; left:0; top:.52em; width:9px; height:9px; border-radius:50%; background:var(--gold); }
+
+/* --- Výroba ------------------------------------------------------------------- */
+.craft__inner{ display:grid; grid-template-columns:1.15fr .85fr; gap:3rem; align-items:center; padding:4.5rem 0; }
+.craft__gallery{ display:grid; grid-template-columns:1fr 1fr; gap:.9rem; }
+.craft__gallery img{ border-radius:8px; aspect-ratio:4/5; object-fit:cover; box-shadow:var(--shadow); }
+.craft__gallery img:nth-child(2){ transform:translateY(1.1rem); }
+.craft__gallery img:nth-child(3){ transform:translateY(-.4rem); }
+.craft h2{ font-size:clamp(1.5rem, 3vw, 2rem); margin-bottom:1rem; }
+.craft p{ color:var(--cream-70); }
+.craft__batch{
+  margin-top:1.4rem; padding-top:1rem; font-family:var(--font-head); font-size:1.05rem;
+  color:var(--gold); border-top:1px solid rgba(200,155,90,.4); display:inline-block;
+}
+
+/* --- B2B / Pro prodejny ---------------------------------------------------------- */
+.b2b{ padding:4.5rem 0; }
+.b2b__box{
+  border:1px solid var(--gold); border-radius:14px;
+  padding:clamp(1.6rem, 4vw, 3rem); background:var(--dark-2); box-shadow:var(--shadow);
+}
+.b2b h2{ font-size:clamp(1.5rem, 3vw, 2.1rem); margin-bottom:.7rem; }
+.b2b__lead{ color:var(--cream-70); max-width:44rem; }
+.b2b__points{ list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:1.2rem; margin:1.9rem 0 2.3rem; }
+.b2b__points li{ border-left:3px solid var(--gold); padding-left:.9rem; }
+.b2b__points strong{ display:block; font-size:.95rem; }
+.b2b__points span{ font-size:.82rem; color:var(--grey); }
+.b2b__cols{ display:grid; grid-template-columns:1.2fr .8fr; gap:2.6rem; }
+
+.b2b__form label{ display:block; font-size:.85rem; font-weight:600; margin:.9rem 0 .3rem; }
+.b2b__form input[type="text"], .b2b__form textarea{
+  width:100%; padding:.7rem .85rem; border-radius:6px; font:inherit; font-size:.95rem;
+  background:var(--dark); border:1px solid rgba(200,155,90,.4); color:var(--cream);
+}
+.b2b__form input:focus, .b2b__form textarea:focus{ outline:2px solid var(--gold); border-color:transparent; }
+.hp{ position:absolute !important; left:-9999px !important; height:0; width:0; opacity:0; }
+.b2b__gdpr{ display:flex; gap:.6rem; align-items:flex-start; margin:1.1rem 0 1.3rem; font-size:.82rem; color:var(--cream-70); }
+.b2b__gdpr input{ margin-top:.25rem; accent-color:var(--gold); }
+.b2b__formnote{ font-size:.8rem; color:var(--grey); margin-top:.7rem; }
+
+.b2b__direct h3{ font-size:1.1rem; margin-bottom:1rem; }
+.b2b__phone, .b2b__mail{ display:block; text-decoration:none; font-weight:600; margin:.35rem 0; }
+.b2b__phone{ font-size:1.5rem; color:var(--cream); }
+.b2b__mail{ font-size:1.05rem; }
+.b2b__direct p{ font-size:.85rem; color:var(--grey); margin-top:1rem; }
+
+/* --- FAQ ---------------------------------------------------------------------- */
+.faq{ padding:1rem 0 4.5rem; }
+.faq__inner{ max-width:760px; }
+.faq details{
+  border:1px solid rgba(200,155,90,.3); border-radius:8px;
+  margin-bottom:.7rem; background:var(--dark-2); overflow:hidden;
+}
+.faq summary{
+  cursor:pointer; padding:1rem 1.2rem; font-weight:600; font-size:1rem;
+  list-style:none; position:relative; padding-right:2.6rem;
+}
+.faq summary::-webkit-details-marker{ display:none; }
+.faq summary::after{
+  content:"+"; position:absolute; right:1.1rem; top:50%; transform:translateY(-50%);
+  color:var(--gold); font-size:1.4rem; font-weight:400; transition:transform .2s;
+}
+.faq details[open] summary::after{ transform:translateY(-50%) rotate(45deg); }
+.faq details p{ padding:0 1.2rem 1.1rem; font-size:.95rem; color:var(--cream-70); }
+
+/* --- Patička -------------------------------------------------------------------- */
+.footer{ background:var(--dark-2); border-top:1px solid rgba(200,155,90,.25); }
+.footer__inner{ display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:2rem; padding:3rem 0 2rem; }
+.footer h3{ font-size:.95rem; color:var(--gold); margin-bottom:.7rem; }
+.footer p{ font-size:.9rem; color:var(--cream-70); }
+.footer a{ color:var(--cream-70); text-decoration:none; }
+.footer a:hover{ color:var(--gold); }
+.footer__brand img{ margin-bottom:.8rem; }
+.footer__legal{ border-top:1px solid rgba(138,128,114,.25); padding:1rem 0 1.4rem; }
+.footer__legal p{ font-size:.78rem; color:var(--grey); }
+
+/* --- Animace při scrollu ----------------------------------------------------------- */
+.reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+.reveal.is-visible{ opacity:1; transform:none; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  .reveal{ opacity:1; transform:none; transition:none; }
+}
+
+/* --- Responsivita ------------------------------------------------------------------ */
+@media (max-width: 980px){
+  .products__grid, .pairing__grid{ grid-template-columns:1fr 1fr; }
+  .b2b__points{ grid-template-columns:1fr 1fr; }
+  .gift__inner, .craft__inner{ grid-template-columns:1fr; gap:2rem; }
+  .b2b__cols{ grid-template-columns:1fr; }
+  .footer__inner{ grid-template-columns:1fr 1fr; }
+}
+@media (max-width: 700px){
+  .hero{ min-height:78vh; }
+  .hero__content{ padding:5rem 0 3.5rem; }
+  .products__grid, .pairing__grid{ grid-template-columns:1fr; }
+  .notcream__icons{ gap:1.6rem; }
+
+  .nav__toggle{ display:block; }
+  .nav__menu{
+    position:fixed; inset:57px 0 auto 0; flex-direction:column; gap:0;
+    background:var(--dark-2); border-bottom:1px solid rgba(200,155,90,.3);
+    padding:.5rem 0 1rem; display:none;
+  }
+  .nav__menu.is-open{ display:flex; }
+  .nav__menu li{ width:100%; text-align:center; }
+  .nav__menu a:not(.btn){ display:block; padding:.8rem 0; }
+  .nav__menu .btn{ margin-top:.5rem; }
+  .nav__toggle[aria-expanded="true"] span:nth-child(1){ transform:translateY(8px) rotate(45deg); }
+  .nav__toggle[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+  .nav__toggle[aria-expanded="true"] span:nth-child(3){ transform:translateY(-8px) rotate(-45deg); }
+}
